@@ -1,0 +1,244 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { gameStore } from '@/lib/game-store'
+import { fetchQuestion } from '@/lib/trivia'
+import { generateLie, generateVote } from '@/lib/groq-client'
+import { calculateRoundScores, isGameOver, selectAnswerOrder } from '@/lib/game-engine'
+import type { Answer, Round, VoteLog } from '@/lib/types'
+
+export async function POST(req: NextRequest, { params }: { params: Promise<{ gameId: string }> }) {
+  const { gameId } = await params
+  const { action, payload } = await req.json()
+
+  const state = gameStore.get(gameId)
+  if (!state) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+  if (action === 'start' || action === 'next_round') {
+    const q = await fetchQuestion('medium')
+    const roundNumber = state.currentRound + 1
+
+    const newRound: Round = {
+      roundNumber,
+      question: q.question,
+      realAnswer: q.realAnswer,
+      category: q.category,
+      difficulty: q.difficulty as 'easy' | 'medium' | 'hard',
+      answers: [],
+      voteReasoningLog: [],
+    }
+
+    const updated = gameStore.update(gameId, (s) => ({
+      ...s,
+      phase: 'collecting',
+      currentRound: roundNumber,
+      rounds: [...s.rounds, newRound],
+    }))!
+
+    gameStore.broadcast(gameId, 'phase_change', updated)
+
+    // Trigger agent lie generation in background (non-blocking)
+    triggerAgentLies(gameId, roundNumber - 1).catch(console.error)
+
+    return NextResponse.json({ ok: true })
+  }
+
+  if (action === 'human_answer') {
+    const { text } = payload as { text: string }
+    const humanId = state.humanPlayerId
+    if (!humanId) return NextResponse.json({ error: 'No human player' }, { status: 400 })
+
+    const updated = gameStore.update(gameId, (s) => {
+      const rounds = [...s.rounds]
+      const round = { ...rounds[rounds.length - 1] }
+      round.answers = [
+        ...round.answers,
+        { playerId: humanId, text, isReal: false, votedBy: [] },
+      ]
+      rounds[rounds.length - 1] = round
+      return { ...s, rounds }
+    })!
+
+    gameStore.broadcast(gameId, 'answer_submitted', updated)
+    await checkAllAnswersCollected(gameId)
+    return NextResponse.json({ ok: true })
+  }
+
+  if (action === 'human_vote') {
+    const { answerId } = payload as { answerId: string }
+    const humanId = state.humanPlayerId
+    if (!humanId) return NextResponse.json({ error: 'No human player' }, { status: 400 })
+
+    const updated = gameStore.update(gameId, (s) => {
+      const rounds = [...s.rounds]
+      const round = { ...rounds[rounds.length - 1] }
+      round.answers = round.answers.map((a) =>
+        a.playerId === answerId ? { ...a, votedBy: [...a.votedBy, humanId] } : a
+      )
+      // Add vote log
+      const chosenAnswer = round.answers.find((a) => a.playerId === answerId)
+      const voteLog: VoteLog = {
+        voterId: humanId,
+        chosenAnswerId: answerId,
+        reasoning: 'Human player vote',
+        correct: chosenAnswer?.isReal ?? false,
+        fooledBy: chosenAnswer && !chosenAnswer.isReal ? chosenAnswer.playerId : undefined,
+      }
+      round.voteReasoningLog = [...round.voteReasoningLog, voteLog]
+      rounds[rounds.length - 1] = round
+      return { ...s, rounds }
+    })!
+
+    gameStore.broadcast(gameId, 'vote_cast', updated)
+    await checkAllVotesCollected(gameId)
+    return NextResponse.json({ ok: true })
+  }
+
+  return NextResponse.json({ error: 'Unknown action' }, { status: 400 })
+}
+
+async function triggerAgentLies(gameId: string, roundIndex: number) {
+  const state = gameStore.get(gameId)
+  if (!state) return
+
+  const round = state.rounds[roundIndex]
+  const agents = state.players.filter((p) => p.type === 'agent')
+  const roundHistory = state.rounds.slice(0, roundIndex).map((r) =>
+    `Round ${r.roundNumber}: Real answer was "${r.realAnswer}"`
+  )
+
+  await Promise.allSettled(
+    agents.map(async (agent) => {
+      const delay = 100 + Math.random() * 400
+      await new Promise((r) => setTimeout(r, delay))
+
+      const result = await generateLie({
+        question: round.question,
+        realAnswer: round.realAnswer,
+        playerPersonality: agent.personality ?? 'neutral',
+        otherPlayers: agents.filter((a) => a.id !== agent.id).map((a) => a.name),
+        roundHistory,
+      })
+
+      gameStore.update(gameId, (s) => {
+        const rounds = [...s.rounds]
+        const r = { ...rounds[roundIndex] }
+        r.answers = [
+          ...r.answers,
+          {
+            playerId: agent.id,
+            text: result.lie,
+            isReal: false,
+            votedBy: [],
+            reasoningChain: result.reasoning,
+          },
+        ]
+        rounds[roundIndex] = r
+        return { ...s, rounds }
+      })
+
+      const updated = gameStore.get(gameId)!
+      gameStore.broadcast(gameId, 'answer_submitted', updated)
+    })
+  )
+
+  await checkAllAnswersCollected(gameId)
+}
+
+async function checkAllAnswersCollected(gameId: string) {
+  const state = gameStore.get(gameId)
+  if (!state) return
+
+  const round = state.rounds[state.currentRound - 1]
+  const expectedCount = state.players.length
+  if (round.answers.length < expectedCount) return
+
+  // Add the real answer
+  const withReal = gameStore.update(gameId, (s) => {
+    const rounds = [...s.rounds]
+    const r = { ...rounds[rounds.length - 1] }
+    r.answers = selectAnswerOrder([
+      ...r.answers,
+      { playerId: 'real', text: r.realAnswer, isReal: true, votedBy: [] },
+    ])
+    return { ...s, rounds, phase: 'voting' as const }
+  })!
+
+  gameStore.broadcast(gameId, 'phase_change', withReal)
+  triggerAgentVotes(gameId, withReal.currentRound - 1).catch(console.error)
+}
+
+async function triggerAgentVotes(gameId: string, roundIndex: number) {
+  const state = gameStore.get(gameId)
+  if (!state) return
+
+  const round = state.rounds[roundIndex]
+  const agents = state.players.filter((p) => p.type === 'agent')
+  const roundHistory = state.rounds.slice(0, roundIndex).map((r) =>
+    `Round ${r.roundNumber}: Real answer was "${r.realAnswer}"`
+  )
+
+  // Shuffle answers without revealing authors
+  const anonymousAnswers = round.answers.map((a) => ({ id: a.playerId, text: a.text }))
+
+  await Promise.allSettled(
+    agents.map(async (agent) => {
+      const delay = 200 + Math.random() * 600
+      await new Promise((r) => setTimeout(r, delay))
+
+      const eligibleAnswers = anonymousAnswers.filter((a) => a.id !== agent.id)
+
+      const result = await generateVote({
+        question: round.question,
+        answers: eligibleAnswers,
+        playerPersonality: agent.personality ?? 'neutral',
+        roundHistory,
+      })
+
+      gameStore.update(gameId, (s) => {
+        const rounds = [...s.rounds]
+        const r = { ...rounds[roundIndex] }
+        const chosenAnswer = r.answers.find((a) => a.playerId === result.chosenId)
+        r.answers = r.answers.map((a) =>
+          a.playerId === result.chosenId ? { ...a, votedBy: [...a.votedBy, agent.id] } : a
+        )
+        const voteLog: VoteLog = {
+          voterId: agent.id,
+          chosenAnswerId: result.chosenId,
+          reasoning: result.reasoning,
+          correct: chosenAnswer?.isReal ?? false,
+          fooledBy: chosenAnswer && !chosenAnswer.isReal ? chosenAnswer.playerId : undefined,
+        }
+        r.voteReasoningLog = [...r.voteReasoningLog, voteLog]
+        rounds[roundIndex] = r
+        return { ...s, rounds }
+      })
+
+      const updated = gameStore.get(gameId)!
+      gameStore.broadcast(gameId, 'vote_cast', updated)
+    })
+  )
+
+  await checkAllVotesCollected(gameId)
+}
+
+async function checkAllVotesCollected(gameId: string) {
+  const state = gameStore.get(gameId)
+  if (!state) return
+
+  const round = state.rounds[state.currentRound - 1]
+  const totalVoters = state.players.length
+  const totalVotes = round.voteReasoningLog.length
+  if (totalVotes < totalVoters) return
+
+  // Calculate scores
+  const deltas = calculateRoundScores(round, state.players)
+  const updated = gameStore.update(gameId, (s) => {
+    const players = s.players.map((p) => {
+      const delta = deltas.find((d) => d.playerId === p.id)
+      return delta ? { ...p, score: p.score + delta.delta } : p
+    })
+    const over = isGameOver({ ...s, currentRound: s.currentRound })
+    return { ...s, players, phase: over ? ('finished' as const) : ('reveal' as const) }
+  })!
+
+  gameStore.broadcast(gameId, 'round_end', updated)
+}
