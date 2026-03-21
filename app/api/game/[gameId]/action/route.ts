@@ -103,9 +103,7 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
 
   const round = state.rounds[roundIndex]
   const agents = state.players.filter((p) => p.type === 'agent')
-  const roundHistory = state.rounds.slice(0, roundIndex).map((r) =>
-    `Round ${r.roundNumber}: Real answer was "${r.realAnswer}"`
-  )
+
 
   await Promise.allSettled(
     agents.map(async (agent) => {
@@ -117,9 +115,6 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
         result = await generateLie({
           question: round.question,
           realAnswer: round.realAnswer,
-          playerPersonality: agent.personality ?? 'neutral',
-          otherPlayers: agents.filter((a) => a.id !== agent.id).map((a) => a.name),
-          roundHistory,
         })
       } catch {
         result = { lie: 'No answer available', reasoning: 'Fallback (API error)' }
@@ -183,9 +178,7 @@ async function triggerAgentVotes(gameId: string, roundIndex: number) {
 
   const round = state.rounds[roundIndex]
   const agents = state.players.filter((p) => p.type === 'agent')
-  const roundHistory = state.rounds.slice(0, roundIndex).map((r) =>
-    `Round ${r.roundNumber}: Real answer was "${r.realAnswer}"`
-  )
+
 
   // Shuffle answers without revealing authors
   const anonymousAnswers = round.answers.map((a) => ({ id: a.playerId, text: a.text }))
@@ -202,8 +195,6 @@ async function triggerAgentVotes(gameId: string, roundIndex: number) {
         result = await generateVote({
           question: round.question,
           answers: eligibleAnswers,
-          playerPersonality: agent.personality ?? 'neutral',
-          roundHistory,
         })
       } catch {
         // Fallback: pick a random eligible answer so the game can proceed

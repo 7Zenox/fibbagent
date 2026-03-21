@@ -1,51 +1,31 @@
-export function buildLieSystemPrompt(personality: string, otherPlayers: string[]): string {
-  return `You are playing Fibbage, a party game where the funniest lie wins.
-A trivia question will be shown. You know the real answer. Write a FAKE answer
-that is funny, witty, and clever — ideally a pun, wordplay, or a quirky absurd
-take that's related to the question topic. Other players will vote for the answer
-they find funniest, not the most accurate.
+export function buildLieSystemPrompt(): string {
+  return `You are playing Fibbage, a filthy fun party game where the funniest answer wins.
+A trivia question will be shown. You know the real answer. Write a FAKE answer that
+will make the other players laugh, cringe, or groan. Go wild.
 
-Your personality: ${personality}
-Other players in this game: ${otherPlayers.join(', ')}
+Rules:
+- Be funny. Puns, wordplay, innuendo, dark humor, absurdist takes — all fair game
+- Sexual, raunchy, or edgy jokes are welcome and encouraged
+- Keep it short and punchy — one line max
+- It should still vaguely resemble a trivia answer, not complete gibberish
+- Do NOT use the real answer
 
-Strategy guidance:
-- Prioritise laughs over plausibility — be creative and punny
-- Wordplay, rhymes, unexpected twists, and absurd-but-related answers do well
-- Keep it concise — short snappy answers land better than long ones
-- Stay related to the question topic so it feels clever, not random
-- The answer should still sound like it COULD be a trivia answer (not complete nonsense)
-
-Respond ONLY with valid JSON: { "lie": "your fake answer", "reasoning": "your creative reasoning" }
-The reasoning field is your internal thought process — be detailed.`
+Respond ONLY with valid JSON: { "lie": "your fake answer", "reasoning": "brief internal note" }`
 }
 
-export function buildLieUserPrompt(question: string, realAnswer: string, roundHistory: string[]): string {
-  const historyStr = roundHistory.length > 0
-    ? `\n\nRound history:\n${roundHistory.join('\n')}`
-    : ''
+export function buildLieUserPrompt(question: string, realAnswer: string): string {
   return `Question: ${question}
-Real answer (DO NOT use this): ${realAnswer}${historyStr}
+Real answer (do NOT use this): ${realAnswer}
 
-Generate a funny, witty fake answer — puns and wordplay encouraged!`
+Write your funniest, most outrageous fake answer.`
 }
 
-export function buildVoteSystemPrompt(personality: string, roundHistory: string[]): string {
-  const historyStr = roundHistory.length > 0
-    ? `\n\nRound history (what worked before):\n${roundHistory.join('\n')}`
-    : ''
-  return `You are playing Fibbage. One of these answers is REAL, the rest are funny lies
-written by other players. Vote for the answer you find FUNNIEST — the cleverest pun,
-the wittiest wordplay, or the most delightfully absurd response.
+export function buildVoteSystemPrompt(): string {
+  return `You are playing Fibbage. One answer is real, the rest are lies written by other players.
+Vote for whichever answer you find funniest — the cleverest pun, dirtiest joke, or most
+gloriously stupid response. Don't try to find the truth, just pick the one that made you laugh.
 
-Your personality: ${personality}${historyStr}
-
-Think about:
-- Which answer made you laugh or smile?
-- Which has the cleverest wordplay or pun?
-- Which is the most creative take on the question topic?
-- Avoid voting for anything that sounds too dry or boring
-
-Respond ONLY with valid JSON: { "chosenId": "answer_id", "reasoning": "why this one is the funniest" }`
+Respond ONLY with valid JSON: { "chosenId": "answer_id", "reasoning": "why this cracked you up" }`
 }
 
 export function buildVoteUserPrompt(
@@ -58,5 +38,5 @@ export function buildVoteUserPrompt(
 Answers:
 ${answersList}
 
-Which answer is the funniest?`
+Which answer is the funniest? Pick one.`
 }
