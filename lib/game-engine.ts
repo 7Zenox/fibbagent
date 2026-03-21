@@ -1,4 +1,4 @@
-import type { Answer, GameState, Player, RevealStep, Round, ScoreDelta } from './types'
+import type { Answer, GameState, Player, Round, ScoreDelta } from './types'
 
 export function calculateRoundScores(round: Round, players: Player[]): ScoreDelta[] {
   const deltas: ScoreDelta[] = players.map((p) => ({ playerId: p.id, delta: 0, reason: '' }))
@@ -50,24 +50,4 @@ export function selectAnswerOrder(answers: Answer[]): Answer[] {
 
 export function isGameOver(state: GameState): boolean {
   return state.currentRound >= state.totalRounds
-}
-
-export function buildRevealSequence(round: Round): RevealStep[] {
-  const steps: RevealStep[] = []
-  const fakes = round.answers.filter((a) => !a.isReal)
-  const real = round.answers.find((a) => a.isReal)
-
-  for (const answer of fakes) {
-    steps.push({ type: 'show_answer', answerId: answer.playerId })
-    steps.push({ type: 'show_votes', answerId: answer.playerId })
-    steps.push({ type: 'show_author', answerId: answer.playerId })
-  }
-
-  if (real) {
-    steps.push({ type: 'show_answer', answerId: 'real' })
-    steps.push({ type: 'show_votes', answerId: 'real' })
-    steps.push({ type: 'show_real', answerId: 'real' })
-  }
-
-  return steps
 }

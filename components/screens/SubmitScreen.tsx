@@ -96,18 +96,26 @@ export function SubmitScreen({ state }: { state: GameState }) {
                     </AnimatePresence>
                   </div>
                   <AnimatePresence>
-                    {done && (
-                      <motion.div
-                        initial={{ scale: 0, rotate: -20 }}
-                        animate={{ scale: 1, rotate: 0 }}
-                        exit={{ scale: 0 }}
-                        transition={{ type: 'spring', stiffness: 400 }}
-                        className="shrink-0 self-center w-8 h-8 rounded-full flex items-center justify-center font-black text-sm"
-                        style={{ background: 'transparent', border: '2px solid var(--fib-teal)', color: 'var(--fib-teal)' }}
-                      >
-                        ✓
-                      </motion.div>
-                    )}
+                    {done && (() => {
+                      const ans = round.answers.find((a) => a.playerId === agent.id)
+                      const failed = ans?.isFallback
+                      return (
+                        <motion.div
+                          initial={{ scale: 0, rotate: -20 }}
+                          animate={{ scale: 1, rotate: 0 }}
+                          exit={{ scale: 0 }}
+                          transition={{ type: 'spring', stiffness: 400 }}
+                          className="shrink-0 self-center w-8 h-8 rounded-full flex items-center justify-center font-black text-sm"
+                          style={{
+                            background: 'transparent',
+                            border: `2px solid ${failed ? 'var(--fib-coral)' : 'var(--fib-teal)'}`,
+                            color: failed ? 'var(--fib-coral)' : 'var(--fib-teal)',
+                          }}
+                        >
+                          {failed ? '✗' : '✓'}
+                        </motion.div>
+                      )
+                    })()}
                   </AnimatePresence>
                 </motion.div>
               )

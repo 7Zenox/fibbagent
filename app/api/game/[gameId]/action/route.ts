@@ -105,19 +105,21 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
   const agents = state.players.filter((p) => p.type === 'agent')
 
 
-  await Promise.allSettled(
+  const results = await Promise.allSettled(
     agents.map(async (agent) => {
       const delay = 1000 + Math.random() * 4000
       await new Promise((r) => setTimeout(r, delay))
 
-      let result: { lie: string; reasoning: string }
+      let result: { lie: string; reasoning: string; isFallback?: boolean }
       try {
-        result = await generateLie({
+        const gen = await generateLie({
           question: round.question,
           realAnswer: round.realAnswer,
         })
-      } catch {
-        result = { lie: 'No answer available', reasoning: 'Fallback (API error)' }
+        result = gen
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err)
+        result = { lie: 'i plead the fifth', reasoning: msg, isFallback: true }
       }
 
       gameStore.update(gameId, (s) => {
@@ -131,6 +133,7 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
             isReal: false,
             votedBy: [],
             reasoningChain: result.reasoning,
+            isFallback: result.isFallback,
           },
         ]
         rounds[roundIndex] = r
@@ -139,8 +142,22 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
 
       const updated = gameStore.get(gameId)!
       gameStore.broadcast(gameId, 'answer_submitted', updated)
+      return result
     })
   )
+
+  // If every agent failed, broadcast an error event so the client can show a modal
+  const allFailed = results.every(
+    (r) => r.status === 'fulfilled' && r.value.isFallback
+  )
+  if (allFailed) {
+    const firstError = results.find(
+      (r) => r.status === 'fulfilled' && r.value.isFallback
+    )
+    const errorMsg =
+      firstError?.status === 'fulfilled' ? firstError.value.reasoning : 'Unknown error'
+    gameStore.broadcast(gameId, 'all_agents_failed', { error: errorMsg })
+  }
 
   await checkAllAnswersCollected(gameId)
 }

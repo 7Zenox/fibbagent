@@ -26,6 +26,7 @@ export interface Answer {
   isReal: boolean
   votedBy: string[]
   reasoningChain?: string
+  isFallback?: boolean
 }
 
 export interface Round {
@@ -52,11 +53,6 @@ export interface ScoreDelta {
   reason: string
 }
 
-export interface RevealStep {
-  type: 'show_answer' | 'show_votes' | 'show_author' | 'show_real'
-  answerId: string
-  data?: unknown
-}
 
 export interface GameState {
   id: string

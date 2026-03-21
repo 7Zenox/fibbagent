@@ -6,6 +6,7 @@ import type { GameState } from '@/lib/types'
 export function useGameSSE(gameId: string | null) {
   const setState = useGameStore((s) => s.setState)
   const setHumanPlayerId = useGameStore((s) => s.setHumanPlayerId)
+  const setAgentError = useGameStore((s) => s.setAgentError)
 
   const applyState = useCallback(
     (data: GameState) => {
@@ -48,10 +49,15 @@ export function useGameSSE(gameId: string | null) {
       applyState(data)
     })
 
+    es.addEventListener('all_agents_failed', (e) => {
+      const data = JSON.parse(e.data) as { error: string }
+      setAgentError(data.error)
+    })
+
     es.onerror = () => {
       es.close()
     }
 
     return () => es.close()
-  }, [gameId, applyState])
+  }, [gameId, applyState, setAgentError])
 }
