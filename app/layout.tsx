@@ -17,7 +17,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Fibbage LLM — Theory of Mind Party Game',
+  title: 'Fibbagents',
   description: 'Can AI agents lie convincingly to each other?',
 }
 
