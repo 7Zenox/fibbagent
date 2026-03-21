@@ -88,8 +88,9 @@ export function RevealScreen({ state }: { state: GameState }) {
           )}
         </AnimatePresence>
 
-        {/* Answer cards */}
-        <div className="space-y-3">
+        {/* Answer cards + sticky score sidebar */}
+        <div className="flex gap-5 items-start">
+        <div className="flex-1 space-y-3">
           {allAnswers.map((answer, i) => {
             const isReal = answer.isReal
             const author = isReal ? null : getPlayerByid(answer.playerId)
@@ -162,28 +163,28 @@ export function RevealScreen({ state }: { state: GameState }) {
               </motion.div>
             )
           })}
-        </div>
+        </div>{/* end flex-1 */}
 
-        {/* Score deltas */}
+        {/* Sticky score changes sidebar */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }}
           transition={{ delay: allAnswers.length * 0.1 + 0.2 }}
-          className="p-5 rounded-xl"
-          style={{ background: 'var(--fib-card)', border: '2px solid var(--fib-border)', borderRadius: '12px' }}
+          style={{ width: '164px', flexShrink: 0, position: 'sticky', top: '2rem', background: 'transparent', border: '2px solid var(--fib-teal)', borderRadius: '12px', padding: '16px' }}
         >
-          <p className="text-xs font-black uppercase tracking-widest mb-4" style={{ color: 'var(--fib-muted)' }}>
+          <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: 'var(--fib-teal)' }}>
             Score Changes
           </p>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col gap-3">
             {deltas.map((d) => {
               const player = state.players.find((p) => p.id === d.playerId)
+              const displayName = player?.id === state.humanPlayerId ? 'You' : player?.name?.split(' ')[0]
               return (
                 <div key={d.playerId} className="flex items-center gap-3">
-                  <PlayerSprite sprite={player?.sprite ?? '/sprites/1.png'} name={player?.name} size={36} />
+                  <PlayerSprite sprite={player?.sprite ?? '/sprites/1.png'} name={displayName} size={32} />
                   <div>
-                    <p className="text-xs font-bold" style={{ color: 'var(--fib-muted)' }}>{player?.name?.split(' ')[0]}</p>
+                    <p className="text-xs font-bold" style={{ color: 'var(--fib-muted)' }}>{displayName}</p>
                     <p data-testid="score-delta" className="text-lg font-black"
-                      style={{ color: d.delta > 0 ? 'var(--fib-yellow)' : 'var(--fib-muted)' }}>
+                      style={{ color: d.delta > 0 ? 'var(--fib-teal)' : 'var(--fib-muted)' }}>
                       {d.delta > 0 ? '+' : ''}{d.delta}
                     </p>
                   </div>
@@ -192,6 +193,7 @@ export function RevealScreen({ state }: { state: GameState }) {
             })}
           </div>
         </motion.div>
+        </div>{/* end flex row */}
 
         <button data-testid="next-round-btn" onClick={handleNext} disabled={proceeded}
           className="w-full py-5 text-lg font-black uppercase tracking-widest disabled:opacity-40 rounded-2xl"

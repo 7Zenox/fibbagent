@@ -138,7 +138,9 @@ export function VotingScreen({ state }: { state: GameState }) {
           </h2>
         </div>
 
-        {/* Answer grid — same structure pre and post vote */}
+        {/* Answer grid + sticky votes sidebar */}
+        <div className="flex gap-5 items-start">
+        <div className="flex-1">
         <div
           data-testid="answers-list"
           className="grid gap-3"
@@ -220,25 +222,39 @@ export function VotingScreen({ state }: { state: GameState }) {
             )
           })}
         </div>
+        </div>{/* end flex-1 */}
 
-        {/* Bottom: agent status */}
-        <div className="flex items-center justify-between">
-          <div className="flex gap-4 flex-wrap">
-            {state.players.filter((p) => p.type === 'agent').map((p) => (
-              <div key={p.id} className="flex items-center gap-1.5 text-xs font-bold">
-                <PlayerSprite sprite={p.sprite} name={p.name} size={20} />
-                <span style={{ color: 'var(--fib-muted)' }}>{p.name.split(' ')[0]}</span>
-                {votedAgentIds.has(p.id)
-                  ? <span className="font-black" style={{ color: 'var(--fib-teal)' }}>✓</span>
-                  : <motion.span style={{ color: 'var(--fib-muted)' }} animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }}>…</motion.span>
-                }
-              </div>
-            ))}
-          </div>
-          <p className="text-xs font-black uppercase tracking-widest" style={{ color: 'var(--fib-muted)' }}>
-            {hasHumanVoted ? (allVotesIn ? 'Revealing results...' : 'The AIs are deliberating...') : (humanId ? 'Tap to vote — your card is locked' : 'Watching')}
+        {/* Sticky votes sidebar */}
+        <div style={{ width: '152px', position: 'sticky', top: '2rem', flexShrink: 0 }}>
+          <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: 'var(--fib-muted)' }}>
+            {hasHumanVoted ? (allVotesIn ? 'All votes in!' : 'Deliberating...') : 'Votes'}
           </p>
+          <div className="flex flex-col gap-2">
+            {state.players.map((p) => {
+              const voted = p.type === 'agent' ? votedAgentIds.has(p.id) : hasHumanVoted
+              const displayName = p.id === humanId ? 'You' : p.name.split(' ')[0]
+              return (
+                <div key={p.id}
+                  className="flex items-center justify-between px-3 py-2 rounded-xl"
+                  style={{
+                    background: voted ? 'var(--fib-card)' : 'var(--fib-bg)',
+                    border: `1.5px solid ${voted ? 'var(--fib-teal)' : 'var(--fib-border)'}`,
+                  }}
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <PlayerSprite sprite={p.sprite} name={displayName} size={22} />
+                    <span className="text-xs font-bold truncate" style={{ color: '#1A1714' }}>{displayName}</span>
+                  </div>
+                  {voted
+                    ? <span className="font-black text-sm shrink-0" style={{ color: 'var(--fib-teal)' }}>✓</span>
+                    : <motion.span className="text-sm shrink-0" style={{ color: 'var(--fib-muted)' }} animate={{ opacity: [1, 0.2, 1] }} transition={{ duration: 1.1, repeat: Infinity }}>…</motion.span>
+                  }
+                </div>
+              )
+            })}
+          </div>
         </div>
+        </div>{/* end flex row */}
 
       </div>
     </div>
