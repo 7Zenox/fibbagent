@@ -34,7 +34,14 @@ export function VotingScreen({ state }: { state: GameState }) {
 
   useEffect(() => {
     if (hasHumanVoted) return
-    const t = setInterval(() => setTimeLeft((s) => Math.max(0, s - 1)), 1000)
+    const t = setInterval(() => setTimeLeft((s) => {
+      if (s <= 1) {
+        clearInterval(t)
+        if (!hasHumanVoted && !selected) action('human_vote', { answerId: null })
+        return 0
+      }
+      return s - 1
+    }), 1000)
     return () => clearInterval(t)
   }, [hasHumanVoted])
 

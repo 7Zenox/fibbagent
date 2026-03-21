@@ -20,7 +20,7 @@ export function TimerPill({ timeLeft, total, urgent }: TimerPillProps) {
     ? 'M 50,0 A 50,50 0 1,1 49.99,0 Z'
     : `M 50,50 L 50,0 A 50,50 0 ${largeArc},1 ${x.toFixed(2)},${y.toFixed(2)} Z`
 
-  const fillColor = urgent ? 'var(--fib-coral)' : 'var(--fib-yellow)'
+  const fillColor = urgent ? 'var(--fib-yellow)' : 'var(--fib-teal)'
 
   return (
     <div style={{

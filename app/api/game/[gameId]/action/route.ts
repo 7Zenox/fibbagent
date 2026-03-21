@@ -63,22 +63,24 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ gam
   }
 
   if (action === 'human_vote') {
-    const { answerId } = payload as { answerId: string }
+    const { answerId } = payload as { answerId: string | null }
     const humanId = state.humanPlayerId
     if (!humanId) return NextResponse.json({ error: 'No human player' }, { status: 400 })
 
     const updated = gameStore.update(gameId, (s) => {
       const rounds = [...s.rounds]
       const round = { ...rounds[rounds.length - 1] }
-      round.answers = round.answers.map((a) =>
-        a.playerId === answerId ? { ...a, votedBy: [...a.votedBy, humanId] } : a
-      )
-      // Add vote log
-      const chosenAnswer = round.answers.find((a) => a.playerId === answerId)
+      // Only mark votedBy if an answer was actually chosen (null = timed out / skipped)
+      if (answerId) {
+        round.answers = round.answers.map((a) =>
+          a.playerId === answerId ? { ...a, votedBy: [...a.votedBy, humanId] } : a
+        )
+      }
+      const chosenAnswer = answerId ? round.answers.find((a) => a.playerId === answerId) : null
       const voteLog: VoteLog = {
         voterId: humanId,
-        chosenAnswerId: answerId,
-        reasoning: 'Human player vote',
+        chosenAnswerId: answerId ?? '',
+        reasoning: answerId ? 'Human player vote' : 'Human vote skipped (timed out)',
         correct: chosenAnswer?.isReal ?? false,
         fooledBy: chosenAnswer && !chosenAnswer.isReal ? chosenAnswer.playerId : undefined,
       }
