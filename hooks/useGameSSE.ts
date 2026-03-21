@@ -1,10 +1,22 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useGameStore } from '@/store/game-store'
 import type { GameState } from '@/lib/types'
 
 export function useGameSSE(gameId: string | null) {
   const setState = useGameStore((s) => s.setState)
+  const setHumanPlayerId = useGameStore((s) => s.setHumanPlayerId)
+
+  const applyState = useCallback(
+    (data: GameState) => {
+      setState(data)
+      // Sync humanPlayerId from state (e.g. when navigating directly to game URL)
+      if (data.humanPlayerId) {
+        setHumanPlayerId(data.humanPlayerId)
+      }
+    },
+    [setState, setHumanPlayerId]
+  )
 
   useEffect(() => {
     if (!gameId) return
@@ -13,27 +25,27 @@ export function useGameSSE(gameId: string | null) {
 
     es.addEventListener('state', (e) => {
       const data = JSON.parse(e.data) as GameState
-      setState(data)
+      applyState(data)
     })
 
     es.addEventListener('phase_change', (e) => {
       const data = JSON.parse(e.data) as GameState
-      setState(data)
+      applyState(data)
     })
 
     es.addEventListener('answer_submitted', (e) => {
       const data = JSON.parse(e.data) as GameState
-      setState(data)
+      applyState(data)
     })
 
     es.addEventListener('vote_cast', (e) => {
       const data = JSON.parse(e.data) as GameState
-      setState(data)
+      applyState(data)
     })
 
     es.addEventListener('round_end', (e) => {
       const data = JSON.parse(e.data) as GameState
-      setState(data)
+      applyState(data)
     })
 
     es.onerror = () => {
@@ -41,5 +53,5 @@ export function useGameSSE(gameId: string | null) {
     }
 
     return () => es.close()
-  }, [gameId, setState])
+  }, [gameId, applyState])
 }

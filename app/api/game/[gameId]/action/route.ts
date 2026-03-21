@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ gam
   if (!state) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   if (action === 'start' || action === 'next_round') {
-    const q = await fetchQuestion('medium')
+    const q = await fetchQuestion('easy')
     const roundNumber = state.currentRound + 1
 
     const newRound: Round = {
@@ -107,16 +107,21 @@ async function triggerAgentLies(gameId: string, roundIndex: number) {
 
   await Promise.allSettled(
     agents.map(async (agent) => {
-      const delay = 100 + Math.random() * 400
+      const delay = 1000 + Math.random() * 4000
       await new Promise((r) => setTimeout(r, delay))
 
-      const result = await generateLie({
-        question: round.question,
-        realAnswer: round.realAnswer,
-        playerPersonality: agent.personality ?? 'neutral',
-        otherPlayers: agents.filter((a) => a.id !== agent.id).map((a) => a.name),
-        roundHistory,
-      })
+      let result: { lie: string; reasoning: string }
+      try {
+        result = await generateLie({
+          question: round.question,
+          realAnswer: round.realAnswer,
+          playerPersonality: agent.personality ?? 'neutral',
+          otherPlayers: agents.filter((a) => a.id !== agent.id).map((a) => a.name),
+          roundHistory,
+        })
+      } catch {
+        result = { lie: 'No answer available', reasoning: 'Fallback (API error)' }
+      }
 
       gameStore.update(gameId, (s) => {
         const rounds = [...s.rounds]
@@ -151,6 +156,9 @@ async function checkAllAnswersCollected(gameId: string) {
   const expectedCount = state.players.length
   if (round.answers.length < expectedCount) return
 
+  // Guard: already transitioned to voting (concurrent call) or real answer already added
+  if (state.phase === 'voting' || round.answers.some((a) => a.isReal)) return
+
   // Add the real answer
   const withReal = gameStore.update(gameId, (s) => {
     const rounds = [...s.rounds]
@@ -159,6 +167,7 @@ async function checkAllAnswersCollected(gameId: string) {
       ...r.answers,
       { playerId: 'real', text: r.realAnswer, isReal: true, votedBy: [] },
     ])
+    rounds[rounds.length - 1] = r
     return { ...s, rounds, phase: 'voting' as const }
   })!
 
@@ -181,17 +190,24 @@ async function triggerAgentVotes(gameId: string, roundIndex: number) {
 
   await Promise.allSettled(
     agents.map(async (agent) => {
-      const delay = 200 + Math.random() * 600
+      const delay = 5000 + Math.random() * 7000
       await new Promise((r) => setTimeout(r, delay))
 
       const eligibleAnswers = anonymousAnswers.filter((a) => a.id !== agent.id)
 
-      const result = await generateVote({
-        question: round.question,
-        answers: eligibleAnswers,
-        playerPersonality: agent.personality ?? 'neutral',
-        roundHistory,
-      })
+      let result: { chosenId: string; reasoning: string }
+      try {
+        result = await generateVote({
+          question: round.question,
+          answers: eligibleAnswers,
+          playerPersonality: agent.personality ?? 'neutral',
+          roundHistory,
+        })
+      } catch {
+        // Fallback: pick a random eligible answer so the game can proceed
+        const fallback = eligibleAnswers[Math.floor(Math.random() * eligibleAnswers.length)]
+        result = { chosenId: fallback?.id ?? 'real', reasoning: 'Fallback vote due to API error — picking randomly' }
+      }
 
       gameStore.update(gameId, (s) => {
         const rounds = [...s.rounds]

@@ -7,7 +7,7 @@ import {
 } from './prompts'
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY })
-export const MODEL = 'compound-beta'
+export const MODEL = 'llama-3.3-70b-versatile'
 
 export async function generateLie(params: {
   question: string

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { gameStore } from '@/lib/game-store'
-import { AGENT_PERSONALITIES, GameState, Player } from '@/lib/types'
+import { AGENT_PERSONALITIES, PERSONALITY_SPRITE, HUMAN_SPRITE, GameState, Player } from '@/lib/types'
 import { nanoid } from 'nanoid'
 
 function nanoidFn() {
@@ -18,8 +18,9 @@ export async function POST(req: NextRequest) {
     name: p.name,
     type: 'agent',
     avatar: p.emoji,
+    sprite: PERSONALITY_SPRITE[p.id] ?? '/sprites/1.png',
     score: 0,
-    model: 'compound-beta',
+    model: 'llama-3.3-70b-versatile',
     personality: p.trait,
   }))
 
@@ -28,9 +29,10 @@ export async function POST(req: NextRequest) {
     humanPlayerId = nanoidFn()
     players.push({
       id: humanPlayerId,
-      name: 'You',
+      name: 'Leorio',
       type: 'human',
       avatar: '🧑',
+      sprite: HUMAN_SPRITE,
       score: 0,
     })
   }

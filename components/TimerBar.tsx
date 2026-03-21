@@ -1,12 +1,13 @@
 'use client'
 import { motion } from 'framer-motion'
 
-export function TimerBar({ duration = 30 }: { duration?: number }) {
+export function TimerBar({ duration = 30, color = 'var(--fib-teal)' }: { duration?: number; color?: string }) {
   return (
-    <div className="w-full h-2 bg-gray-700 rounded-full overflow-hidden">
+    <div className="w-full h-2 overflow-hidden" style={{ background: 'var(--fib-border)' }}>
       <motion.div
-        className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"
-        initial={{ scaleX: 1, originX: 0 }}
+        className="h-full"
+        style={{ background: color, originX: 0 }}
+        initial={{ scaleX: 1 }}
         animate={{ scaleX: 0 }}
         transition={{ duration, ease: 'linear' }}
       />

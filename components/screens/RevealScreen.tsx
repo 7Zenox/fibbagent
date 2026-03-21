@@ -1,131 +1,204 @@
 'use client'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
 import { useGameActions } from '@/hooks/useGameActions'
 import { calculateRoundScores } from '@/lib/game-engine'
+import { PlayerSprite } from '@/components/PlayerSprite'
+import { TimerPill } from '@/components/TimerPill'
 import type { GameState } from '@/lib/types'
+
+const REVEAL_SECONDS = 14
 
 export function RevealScreen({ state }: { state: GameState }) {
   const round = state.rounds[state.currentRound - 1]
   const { action } = useGameActions()
-  const [step, setStep] = useState(0)
-  const [showTotalFibbage, setShowTotalFibbage] = useState(false)
+  const [timeLeft, setTimeLeft] = useState(REVEAL_SECONDS)
+  const [proceeded, setProceeded] = useState(false)
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setTimeLeft((s) => {
+        if (s <= 1) {
+          clearInterval(t)
+          if (!proceeded) { setProceeded(true); action('next_round') }
+          return 0
+        }
+        return s - 1
+      })
+    }, 1000)
+    return () => clearInterval(t)
+  }, [])
 
   if (!round) return null
 
   const deltas = calculateRoundScores(round, state.players)
   const fakes = round.answers.filter((a) => !a.isReal)
   const real = round.answers.find((a) => a.isReal)
-
-  // All answers in reveal order: fakes first, real last
   const allAnswers = [...fakes, ...(real ? [real] : [])]
-  const isOver = step >= allAnswers.length
+  const labels = 'ABCDEFGHIJ'
 
-  useEffect(() => {
-    if (isOver) {
-      const hasTotalFibbage = fakes.some((a) => {
-        const agentIds = state.players.filter((p) => p.type === 'agent' && p.id !== a.playerId).map((p) => p.id)
-        return agentIds.length > 0 && agentIds.every((id) => a.votedBy.includes(id))
-      })
-      if (hasTotalFibbage) setShowTotalFibbage(true)
-    }
-  }, [isOver])
+  const hasTotalFibbage = fakes.some((a) => {
+    const agentIds = state.players.filter((p) => p.type === 'agent' && p.id !== a.playerId).map((p) => p.id)
+    return agentIds.length > 0 && agentIds.every((id) => a.votedBy.includes(id))
+  })
 
-  function getPlayerName(id: string) {
-    return state.players.find((p) => p.id === id)?.name ?? id
+  function getPlayerByid(id: string) {
+    return state.players.find((p) => p.id === id)
+  }
+
+  function handleNext() {
+    if (proceeded) return
+    setProceeded(true)
+    action('next_round')
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex flex-col items-center p-6 pt-10">
-      <div className="w-full max-w-2xl space-y-4">
-        <div className="text-center mb-4">
-          <p className="text-gray-400 text-sm">{round.category}</p>
-          <h2 className="text-xl font-bold text-white">{round.question}</h2>
+    <div data-testid="phase-reveal" className="min-h-screen flex flex-col items-center p-8 pt-8" style={{ background: 'var(--fib-bg)' }}>
+      <div className="w-full max-w-3xl space-y-6">
+
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div className="px-4 py-2 font-black text-sm uppercase tracking-widest"
+            style={{ background: 'var(--fib-coral)', color: '#fff' }}>
+            The Truth
+          </div>
+          <TimerPill timeLeft={timeLeft} total={REVEAL_SECONDS} urgent={timeLeft <= 4} />
         </div>
 
+        {/* Question */}
+        <div>
+          <div className="inline-block px-3 py-1 text-xs font-black uppercase tracking-widest mb-2"
+            style={{ background: 'var(--fib-teal)', color: '#fff' }}>
+            {round.category}
+          </div>
+          <h2 className="text-3xl font-black leading-tight" style={{ fontFamily: 'var(--font-fredoka)', color: '#1A1714' }}>
+            {round.question}
+          </h2>
+        </div>
+
+        {/* TOTAL FIBBAGE */}
         <AnimatePresence>
-          {showTotalFibbage && (
+          {hasTotalFibbage && (
             <motion.div
-              initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-              className="text-center py-3 bg-yellow-900/40 border border-yellow-500 rounded-xl"
-            >
-              <p className="text-yellow-400 font-bold text-xl">🎉 TOTAL FIBBAGE! 🎉</p>
+              initial={{ scale: 0, rotate: -5 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }}
+              className="text-center py-5 font-black text-3xl uppercase tracking-widest"
+              style={{ background: 'var(--fib-yellow)', color: '#111' }}>
+              TOTAL FIBBAGE!
             </motion.div>
           )}
         </AnimatePresence>
 
+        {/* Answer cards */}
         <div className="space-y-3">
           {allAnswers.map((answer, i) => {
-            const revealed = step > i
             const isReal = answer.isReal
-            const authorName = isReal ? 'The Question' : getPlayerName(answer.playerId)
-            const voterNames = answer.votedBy.map(getPlayerName)
+            const author = isReal ? null : getPlayerByid(answer.playerId)
+            const voterPlayers = (answer.votedBy ?? []).map((vid) => getPlayerByid(vid)).filter(Boolean)
 
             return (
               <motion.div
-                key={answer.playerId}
-                initial={{ rotateY: -90, opacity: 0 }}
-                animate={revealed ? { rotateY: 0, opacity: 1 } : { rotateY: -90, opacity: 0 }}
-                transition={{ duration: 0.4, delay: 0 }}
-                className={`rounded-xl border-2 p-4 ${
-                  isReal && revealed
-                    ? 'border-yellow-400 bg-yellow-900/20 shadow-lg shadow-yellow-900/30'
-                    : 'border-gray-600 bg-gray-800/40'
-                }`}
+                key={`${answer.playerId || 'real'}-${i}`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.1, duration: 0.35 }}
+                className="flex items-start gap-4 p-5 rounded-xl"
+                style={{
+                  background: isReal ? 'var(--fib-teal)' : 'var(--fib-card)',
+                  border: `2px solid ${isReal ? 'var(--fib-teal)' : 'var(--fib-border)'}`,
+                  color: isReal ? '#fff' : '#1A1714',
+                }}
               >
-                <div className="flex gap-3">
-                  <span className="shrink-0 w-7 h-7 rounded-full bg-purple-800 text-purple-200 text-sm font-bold flex items-center justify-center">
-                    {i + 1}
+                {/* Author sprite */}
+                <div className="flex flex-col items-center gap-1 shrink-0 w-16">
+                  {isReal ? (
+                    <div className="w-12 h-12 flex items-center justify-center text-3xl"
+                      style={{ background: 'rgba(255,255,255,0.15)' }}>
+                      📚
+                    </div>
+                  ) : (
+                    <div className="w-12 h-12 overflow-hidden flex items-center justify-center">
+                      <PlayerSprite sprite={author?.sprite ?? '/sprites/1.png'} name={author?.name} size={48} />
+                    </div>
+                  )}
+                  <span className="text-xs font-black uppercase tracking-widest text-center leading-tight"
+                    style={{ color: isReal ? 'rgba(255,255,255,0.75)' : 'var(--fib-muted)', fontSize: '0.6rem' }}>
+                    {isReal ? 'Real' : author?.name?.split(' ')[0]}
                   </span>
-                  <div className="flex-1">
-                    <p className="text-white font-medium">{answer.text}</p>
-                    {revealed && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-                        <p className="text-sm mt-1 text-gray-400">
-                          {isReal ? '✅ Real answer!' : `🃏 Written by ${authorName}`}
-                        </p>
-                        {voterNames.length > 0 && (
-                          <p className="text-xs text-gray-500 mt-0.5">
-                            Voted by: {voterNames.join(', ')}
-                          </p>
-                        )}
-                      </motion.div>
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="w-6 h-6 flex items-center justify-center text-xs font-black shrink-0"
+                      style={{ background: isReal ? 'rgba(255,255,255,0.2)' : 'var(--fib-border)', color: isReal ? '#fff' : 'var(--fib-muted)' }}>
+                      {labels[i]}
+                    </span>
+                    {isReal && (
+                      <span className="text-xs font-black uppercase tracking-widest" style={{ color: '#fff' }}>
+                        ✓ The real answer!
+                      </span>
                     )}
                   </div>
+                  <p className="text-lg font-black leading-snug" style={{ fontFamily: 'var(--font-fredoka)' }}>
+                    {answer.text}
+                  </p>
+
+                  {/* Who voted — show sprites */}
+                  {voterPlayers.length > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                      transition={{ delay: i * 0.1 + 0.25 }}
+                      className="flex items-center gap-2 mt-2 flex-wrap"
+                    >
+                      <span className="text-xs font-bold" style={{ color: isReal ? 'rgba(255,255,255,0.75)' : 'var(--fib-muted)' }}>
+                        Voted by:
+                      </span>
+                      {voterPlayers.map((v) => (
+                        <PlayerSprite key={v!.id} sprite={v!.sprite} name={v!.name} size={24} />
+                      ))}
+                    </motion.div>
+                  )}
                 </div>
               </motion.div>
             )
           })}
         </div>
 
-        {/* Next button / reveal step */}
-        {!isOver ? (
-          <Button size="lg" className="w-full" onClick={() => setStep((s) => s + 1)}>
-            Reveal next ▶
-          </Button>
-        ) : (
-          <div className="space-y-4">
-            {/* Score deltas */}
-            <div className="rounded-xl bg-gray-800/60 border border-gray-700 p-4 space-y-2">
-              <p className="text-gray-400 text-sm font-semibold uppercase tracking-widest">Score Changes</p>
-              {deltas.map((d) => {
-                const player = state.players.find((p) => p.id === d.playerId)
-                return (
-                  <div key={d.playerId} className="flex items-center justify-between">
-                    <span className="text-gray-300 text-sm">{player?.avatar} {player?.name}</span>
-                    <span className={`font-bold ${d.delta > 0 ? 'text-green-400' : 'text-gray-500'}`}>
+        {/* Score deltas */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: allAnswers.length * 0.1 + 0.2 }}
+          className="p-5 rounded-xl"
+          style={{ background: 'var(--fib-card)', border: '2px solid var(--fib-border)', borderRadius: '12px' }}
+        >
+          <p className="text-xs font-black uppercase tracking-widest mb-4" style={{ color: 'var(--fib-muted)' }}>
+            Score Changes
+          </p>
+          <div className="grid grid-cols-2 gap-4">
+            {deltas.map((d) => {
+              const player = state.players.find((p) => p.id === d.playerId)
+              return (
+                <div key={d.playerId} className="flex items-center gap-3">
+                  <PlayerSprite sprite={player?.sprite ?? '/sprites/1.png'} name={player?.name} size={36} />
+                  <div>
+                    <p className="text-xs font-bold" style={{ color: 'var(--fib-muted)' }}>{player?.name?.split(' ')[0]}</p>
+                    <p data-testid="score-delta" className="text-lg font-black"
+                      style={{ color: d.delta > 0 ? 'var(--fib-yellow)' : 'var(--fib-muted)' }}>
                       {d.delta > 0 ? '+' : ''}{d.delta}
-                    </span>
+                    </p>
                   </div>
-                )
-              })}
-            </div>
-            <Button size="lg" className="w-full" onClick={() => action('next_round')}>
-              {state.currentRound >= state.totalRounds ? 'Final Results' : 'Next Round →'}
-            </Button>
+                </div>
+              )
+            })}
           </div>
-        )}
+        </motion.div>
+
+        <button data-testid="next-round-btn" onClick={handleNext} disabled={proceeded}
+          className="w-full py-5 text-lg font-black uppercase tracking-widest disabled:opacity-40 rounded-2xl"
+          style={{ background: 'var(--fib-coral)', color: '#fff' }}>
+          {state.currentRound >= state.totalRounds ? 'Final Results ▶' : 'Next Round ▶'}
+        </button>
+        <button data-testid="reveal-next-btn" onClick={handleNext} className="sr-only">Next</button>
       </div>
     </div>
   )

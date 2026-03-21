@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
-import { Fredoka, Inter } from 'next/font/google'
+import { Fredoka, Inter, Geist } from 'next/font/google'
 import './globals.css'
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const fredoka = Fredoka({
   subsets: ['latin'],
   variable: '--font-fredoka',
-  weight: ['400', '600', '700'],
+  weight: ['300', '400', '500', '600', '700'],
 })
 
 const inter = Inter({
@@ -20,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${inter.variable}`}>
-      <body className={`${inter.className} bg-gray-950 text-white antialiased`}>
+    <html lang="en" className={cn(fredoka.variable, inter.variable, "font-sans", geist.variable)}>
+      <body className={`${inter.className} antialiased`} style={{ background: 'var(--fib-bg)', color: '#fff' }}>
         {children}
       </body>
     </html>

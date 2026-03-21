@@ -1,0 +1,1701 @@
+{
+  "config": {
+    "configFile": "/Users/vasu7400/Documents/GitHub/fibbagent/playwright.config.ts",
+    "rootDir": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "critical/agent-participation.spec.ts",
+      "file": "critical/agent-participation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Agent Participation & Scoring (API)",
+          "file": "critical/agent-participation.spec.ts",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should have agents generate lies during collecting phase",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8487,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Agent lies generated: [\n  \u001b[32m'G1 Phase'\u001b[39m,\n  \u001b[32m'The stage of development that the majority of eukaryotic cells remain in for most of their life is the G0 phase'\u001b[39m,\n  \u001b[32m'Stationary phase'\u001b[39m\n]\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:33:07.046Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3f5c4102260b614ec7d1-12dc1d4025d41ebf699c",
+              "file": "critical/agent-participation.spec.ts",
+              "line": 33,
+              "column": 7
+            },
+            {
+              "title": "should have agents vote and produce voteReasoningLog",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 91853,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:52:24",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                          "column": 9,
+                          "line": 22
+                        },
+                        "snippet": "  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                            "column": 9,
+                            "line": 22
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:52:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:33:15.544Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                        "column": 9,
+                        "line": 22
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92228,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:52:24",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                          "column": 9,
+                          "line": 22
+                        },
+                        "snippet": "  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                            "column": 9,
+                            "line": 22
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:52:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:34:48.131Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-agent-participati-35aed-nd-produce-voteReasoningLog-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                        "column": 9,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3f5c4102260b614ec7d1-835590facbbbe75bc078",
+              "file": "critical/agent-participation.spec.ts",
+              "line": 50,
+              "column": 7
+            },
+            {
+              "title": "should calculate scores correctly after a complete round",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21311,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Final scores: [ \u001b[33m1500\u001b[39m, \u001b[33m500\u001b[39m, \u001b[33m0\u001b[39m ]\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:36:21.110Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3f5c4102260b614ec7d1-438afd44c1c7a0daa108",
+              "file": "critical/agent-participation.spec.ts",
+              "line": 67,
+              "column": 7
+            },
+            {
+              "title": "agents should vote with non-trivial reasoning chains",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 91795,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:88:24",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                          "column": 9,
+                          "line": 22
+                        },
+                        "snippet": "  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                            "column": 9,
+                            "line": 22
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:88:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:36:42.433Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                        "column": 9,
+                        "line": 22
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92612,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:88:24",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                          "column": 9,
+                          "line": 22
+                        },
+                        "snippet": "  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                            "column": 9,
+                            "line": 22
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  20 |     await new Promise(r => setTimeout(r, 1500))\n  21 |   }\n> 22 |   throw new Error(`Timed out waiting for phase: ${targetPhase}`)\n     |         ^\n  23 | }\n  24 |\n  25 | async function runFullGame(request: any, gameId: string): Promise<any> {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:22:9)\n    at runFullGame (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:29:10)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts:88:24"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:38:14.897Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-agent-participati-715b6-on-trivial-reasoning-chains-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/agent-participation.spec.ts",
+                        "column": 9,
+                        "line": 22
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3f5c4102260b614ec7d1-e80e8004fa77ab81b024",
+              "file": "critical/agent-participation.spec.ts",
+              "line": 86,
+              "column": 7
+            },
+            {
+              "title": "agents should have different personalities assigned",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 52,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Agent personalities: [\n  \u001b[32m'analytical, tries to expose patterns in other lies'\u001b[39m,\n  \u001b[32m'academic and overly precise, uses jargon'\u001b[39m,\n  \u001b[32m'confident, authoritative, sounds like Wikipedia'\u001b[39m\n]\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:39:48.207Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3f5c4102260b614ec7d1-31ad8258cca7e3faba44",
+              "file": "critical/agent-participation.spec.ts",
+              "line": 101,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "critical/full-game-round.spec.ts",
+      "file": "critical/full-game-round.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Full Game Round (UI)",
+          "file": "critical/full-game-round.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should auto-start and reach submit screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 17007,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:25:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:25:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:39:48.275Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16389,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:25:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:25:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:40:06.455Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium-retry1/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c9211-art-and-reach-submit-screen-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b05add5d1f40cf4a7dde-cfea87840752c247c00e",
+              "file": "critical/full-game-round.spec.ts",
+              "line": 10,
+              "column": 7
+            },
+            {
+              "title": "should submit answer and reach voting screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16626,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:50:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:50:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:40:24.076Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    },
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16843,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:50:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:50:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:40:41.780Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium-retry1/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-24222-wer-and-reach-voting-screen-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b05add5d1f40cf4a7dde-28d2f546be3671f476ce",
+              "file": "critical/full-game-round.spec.ts",
+              "line": 38,
+              "column": 7
+            },
+            {
+              "title": "should complete full round: submit → vote → reveal → scoreboard",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16686,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:82:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:82:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:40:59.855Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    },
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 16829,
+                      "error": {
+                        "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n",
+                        "stack": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:82:22",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                          "column": 28,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                            "column": 28,
+                            "line": 19
+                          },
+                          "message": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-testid=\"answer-input\"]') to be visible\u001b[22m\n\n\n   at ../pages/QuestionPage.ts:19\n\n  17 |\n  18 |   async waitForSubmitScreen(timeout = 15000) {\n> 19 |     await this.answerInput.waitFor({ state: 'visible', timeout })\n     |                            ^\n  20 |   }\n  21 |\n  22 |   async getQuestion(): Promise<string> {\n    at SubmitAnswerPage.waitForSubmitScreen (/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts:19:28)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/full-game-round.spec.ts:82:22"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:41:17.815Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium-retry1/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium-retry1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-full-game-round-F-c0a06--vote-→-reveal-→-scoreboard-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/pages/QuestionPage.ts",
+                        "column": 28,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b05add5d1f40cf4a7dde-eb4281562dfcf2e48112",
+              "file": "critical/full-game-round.spec.ts",
+              "line": 66,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "critical/research-data-capture.spec.ts",
+      "file": "critical/research-data-capture.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Research Data Capture (Theory of Mind)",
+          "file": "critical/research-data-capture.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should capture complete voteReasoningLog for ToM analysis",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92110,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:22:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:22:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:41:35.991Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    },
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92673,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:22:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:22:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:43:08.825Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-research-data-cap-9a3f8-asoningLog-for-ToM-analysis-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8e57d517bc525c43bbbb-382e54321e66c4c2bdee",
+              "file": "critical/research-data-capture.spec.ts",
+              "line": 19,
+              "column": 7
+            },
+            {
+              "title": "should track correct/incorrect votes (ToM accuracy)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92795,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:51:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:51:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:44:42.222Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    },
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92706,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:51:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:51:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:46:15.720Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-research-data-cap-edc8a-correct-votes-ToM-accuracy--chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8e57d517bc525c43bbbb-d9b3d6f392be58dc3384",
+              "file": "critical/research-data-capture.spec.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "should include question metadata in research export",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92312,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:78:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:78:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:47:49.216Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    },
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92436,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:78:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:78:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:49:22.303Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-research-data-cap-d3c00-metadata-in-research-export-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8e57d517bc525c43bbbb-f82a66aa4e97d42c65b0",
+              "file": "critical/research-data-capture.spec.ts",
+              "line": 65,
+              "column": 7
+            },
+            {
+              "title": "should track fooledBy in voteReasoningLog",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92317,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:94:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:94:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:50:55.449Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    },
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92546,
+                      "error": {
+                        "message": "Error: Game did not finish in time",
+                        "stack": "Error: Game did not finish in time\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:94:5",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                          "column": 9,
+                          "line": 15
+                        },
+                        "snippet": "  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                            "column": 9,
+                            "line": 15
+                          },
+                          "message": "Error: Game did not finish in time\n\n  13 |     await new Promise(r => setTimeout(r, 1500))\n  14 |   }\n> 15 |   throw new Error('Game did not finish in time')\n     |         ^\n  16 | }\n  17 |\n  18 | test.describe('Research Data Capture (Theory of Mind)', () => {\n    at pollUntilFinished (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:15:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts:94:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:52:28.468Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/critical-research-data-cap-07bc0-ooledBy-in-voteReasoningLog-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/critical/research-data-capture.spec.ts",
+                        "column": 9,
+                        "line": 15
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8e57d517bc525c43bbbb-3077e6da454cdb9be472",
+              "file": "critical/research-data-capture.spec.ts",
+              "line": 91,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "security/answer-security.spec.ts",
+      "file": "security/answer-security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Answer Security (isReal Flag Protection)",
+          "file": "security/answer-security.spec.ts",
+          "line": 24,
+          "column": 6,
+          "specs": [
+            {
+              "title": "should NOT expose isReal=true during collecting phase",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1212,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:54:01.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "471d15cc2cf07b4f1a76-9e5f046cb88bacd4871e",
+              "file": "security/answer-security.spec.ts",
+              "line": 25,
+              "column": 7
+            },
+            {
+              "title": "should NOT expose isReal=true during voting phase",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 114953,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: voting",
+                        "stack": "Error: Timed out waiting for phase: voting\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:47:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: voting\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:47:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:54:02.932Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    },
+                    {
+                      "workerIndex": 19,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 61520,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: voting",
+                        "stack": "Error: Timed out waiting for phase: voting\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:47:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: voting\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:47:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:55:58.670Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/security-answer-security-A-dd9af-al-true-during-voting-phase-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "471d15cc2cf07b4f1a76-bea49c1c024ed315f1c0",
+              "file": "security/answer-security.spec.ts",
+              "line": 43,
+              "column": 7
+            },
+            {
+              "title": "should expose isReal in reveal/scoreboard phase",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 20,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 91961,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:68:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:68:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T07:57:01.046Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    },
+                    {
+                      "workerIndex": 21,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92551,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:68:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:68:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T07:58:33.736Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/security-answer-security-A-865a6--in-reveal-scoreboard-phase-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "471d15cc2cf07b4f1a76-d63aab0a9df2dffb9e48",
+              "file": "security/answer-security.spec.ts",
+              "line": 64,
+              "column": 7
+            },
+            {
+              "title": "should hide playerId (author) during voting phase",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 22,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 61582,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: voting",
+                        "stack": "Error: Timed out waiting for phase: voting\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:85:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: voting\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:85:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T08:00:07.023Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    },
+                    {
+                      "workerIndex": 23,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 61502,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: voting",
+                        "stack": "Error: Timed out waiting for phase: voting\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:85:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: voting\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:85:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T08:01:09.328Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/security-answer-security-A-09442--author-during-voting-phase-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "471d15cc2cf07b4f1a76-c5779cfab6b3aba005c3",
+              "file": "security/answer-security.spec.ts",
+              "line": 81,
+              "column": 7
+            },
+            {
+              "title": "should have exactly one real answer per round",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 24,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92491,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:102:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:102:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-03-21T08:02:11.569Z",
+                      "annotations": [],
+                      "attachments": [],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    },
+                    {
+                      "workerIndex": 25,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 92450,
+                      "error": {
+                        "message": "Error: Timed out waiting for phase: finished",
+                        "stack": "Error: Timed out waiting for phase: finished\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:102:19",
+                        "location": {
+                          "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                          "column": 9,
+                          "line": 21
+                        },
+                        "snippet": "  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                            "column": 9,
+                            "line": 21
+                          },
+                          "message": "Error: Timed out waiting for phase: finished\n\n  19 |     await new Promise(r => setTimeout(r, 1000))\n  20 |   }\n> 21 |   throw new Error(`Timed out waiting for phase: ${phase}`)\n     |         ^\n  22 | }\n  23 |\n  24 | test.describe('Answer Security (isReal Flag Protection)', () => {\n    at pollUntilPhase (/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:21:9)\n    at /Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts:102:19"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-03-21T08:03:44.782Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/Users/vasu7400/Documents/GitHub/fibbagent/test-results/security-answer-security-A-b83cb-y-one-real-answer-per-round-chromium-retry1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/vasu7400/Documents/GitHub/fibbagent/tests/e2e/security/answer-security.spec.ts",
+                        "column": 9,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "471d15cc2cf07b4f1a76-542f53878e543a4dbe12",
+              "file": "security/answer-security.spec.ts",
+              "line": 98,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-03-21T07:33:06.231Z",
+    "duration": 1931054.791,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 13,
+    "flaky": 0
+  }
+}

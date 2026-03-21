@@ -1,5 +1,6 @@
 'use client'
 import { use, useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { useGameStore } from '@/store/game-store'
 import { useGameSSE } from '@/hooks/useGameSSE'
 import { QuestionScreen } from '@/components/screens/QuestionScreen'
@@ -8,6 +9,35 @@ import { VotingScreen } from '@/components/screens/VotingScreen'
 import { RevealScreen } from '@/components/screens/RevealScreen'
 import { ScoreboardScreen } from '@/components/screens/ScoreboardScreen'
 import { useGameActions } from '@/hooks/useGameActions'
+
+function LoadingScreen({ label }: { label: string }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center p-6" style={{ background: 'var(--fib-bg)' }}>
+      <div className="max-w-sm w-full text-center space-y-6">
+        {/* Webm loading animation */}
+        <div className="flex justify-center">
+          <video
+            src="/sprites/loading_nobg.webm"
+            autoPlay
+            loop
+            muted
+            playsInline
+            style={{ width: 320, height: 320, objectFit: 'contain' }}
+          />
+        </div>
+        {/* Label banner */}
+        <motion.div
+          className="inline-block px-6 py-3 rounded-xl"
+          style={{ background: 'var(--fib-coral)', color: '#fff' }}
+          animate={{ rotate: [-1, 1, -1] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <p className="text-base font-black uppercase tracking-widest">{label}</p>
+        </motion.div>
+      </div>
+    </div>
+  )
+}
 
 export default function GamePage({ params }: { params: Promise<{ gameId: string }> }) {
   const { gameId } = use(params)
@@ -22,24 +52,18 @@ export default function GamePage({ params }: { params: Promise<{ gameId: string 
 
   useGameSSE(gameId)
 
-  // Auto-start first round when we reach lobby phase via SSE
   useEffect(() => {
     if (state?.phase === 'lobby') {
       action('start')
     }
   }, [state?.phase])
 
-  if (!state) {
-    return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <div className="text-gray-400 text-lg animate-pulse">Loading game...</div>
-      </div>
-    )
-  }
+  if (!state) return <LoadingScreen label="Cooking up excuses..." />
 
   const phase = state.phase
 
-  // collecting phase: show submit for human, question for AI-only watch
+  if (phase === 'lobby') return <LoadingScreen label="Setting up the lies..." />
+
   if (phase === 'collecting' || phase === 'question') {
     if (humanPlayerId) {
       const round = state.rounds[state.currentRound - 1]
@@ -53,9 +77,5 @@ export default function GamePage({ params }: { params: Promise<{ gameId: string 
   if (phase === 'reveal') return <RevealScreen state={state} />
   if (phase === 'scoreboard' || phase === 'finished') return <ScoreboardScreen state={state} />
 
-  return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-      <div className="text-gray-400">Phase: {phase}</div>
-    </div>
-  )
+  return <LoadingScreen label={`Phase: ${phase}`} />
 }

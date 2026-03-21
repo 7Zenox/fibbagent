@@ -14,6 +14,7 @@ export interface Player {
   name: string
   type: PlayerType
   avatar: string
+  sprite: string        // path to /sprites/*.png
   score: number
   model?: string
   personality?: string
@@ -76,14 +77,25 @@ export interface AgentPersonality {
 }
 
 export const AGENT_PERSONALITIES: AgentPersonality[] = [
-  { id: 'professor', name: 'Professor Quizzly', emoji: '🎓',
+  { id: 'professor', name: 'Meruem', emoji: '🎓',
     trait: 'academic and overly precise, uses jargon' },
-  { id: 'trickster', name: 'The Trickster', emoji: '🃏',
+  { id: 'trickster', name: 'Kurapika', emoji: '🃏',
     trait: 'chaotic and unpredictable, loves absurd truths' },
-  { id: 'detective', name: 'Detective Sharp', emoji: '🔍',
+  { id: 'detective', name: 'Killua', emoji: '🔍',
     trait: 'analytical, tries to expose patterns in other lies' },
-  { id: 'politician', name: 'Senator Smooth', emoji: '🎭',
+  { id: 'politician', name: 'Hisoka', emoji: '🎭',
     trait: 'confident, authoritative, sounds like Wikipedia' },
-  { id: 'gremlin', name: 'Chaos Gremlin', emoji: '👾',
+  { id: 'gremlin', name: 'Chrollo', emoji: '👾',
     trait: 'writes lies that are technically adjacent to reality' },
 ]
+
+// Map personality id → sprite number (1-indexed, matching /public/sprites/)
+export const PERSONALITY_SPRITE: Record<string, string> = {
+  professor: '/sprites/1.png',
+  trickster: '/sprites/2.png',
+  detective: '/sprites/3.png',
+  politician: '/sprites/4.png',
+  gremlin:   '/sprites/5.png',
+}
+
+export const HUMAN_SPRITE = '/sprites/6.png'

@@ -1,6 +1,5 @@
 'use client'
 import { motion } from 'framer-motion'
-import { cn } from '@/lib/utils'
 
 interface AnswerPillProps {
   index: number
@@ -13,6 +12,8 @@ interface AnswerPillProps {
   isReal?: boolean
   author?: string
 }
+
+const LABELS = 'ABCDEFGHIJ'.split('')
 
 export function AnswerPill({
   index,
@@ -27,36 +28,48 @@ export function AnswerPill({
 }: AnswerPillProps) {
   return (
     <motion.button
-      whileHover={!disabled ? { scale: 1.02 } : undefined}
+      whileHover={!disabled ? { x: 4 } : undefined}
       whileTap={!disabled ? { scale: 0.98 } : undefined}
       onClick={onClick}
       disabled={disabled}
-      className={cn(
-        'relative w-full rounded-xl border-2 p-4 text-left transition-all',
-        'text-white font-medium',
-        selected && 'border-purple-400 bg-purple-900/60',
-        !selected && !revealed && 'border-gray-600 bg-gray-800/60 hover:border-purple-500',
-        revealed && isReal && 'border-yellow-400 bg-yellow-900/30',
-        revealed && !isReal && 'border-gray-600 bg-gray-800/40',
-        disabled && 'cursor-default',
-      )}
+      className="relative w-full flex items-start gap-4 px-5 py-4 text-left transition-all"
+      style={{
+        background: isReal && revealed ? 'var(--fib-teal)' : selected ? '#2a2a2a' : 'var(--fib-card)',
+        border: `2px solid ${selected ? 'var(--fib-yellow)' : revealed && isReal ? 'var(--fib-teal)' : 'var(--fib-border)'}`,
+        color: isReal && revealed ? '#111' : '#fff',
+        cursor: disabled ? 'default' : 'pointer',
+      }}
     >
-      <div className="flex items-start gap-3">
-        <span className="shrink-0 w-7 h-7 rounded-full bg-purple-800 text-purple-200 text-sm font-bold flex items-center justify-center">
-          {index + 1}
-        </span>
-        <span className="text-sm leading-snug">{text}</span>
+      <span
+        className="shrink-0 w-8 h-8 flex items-center justify-center text-sm font-black"
+        style={{
+          background: isReal && revealed ? '#111' : selected ? 'var(--fib-yellow)' : 'var(--fib-border)',
+          color: isReal && revealed ? 'var(--fib-teal)' : selected ? '#111' : '#fff',
+        }}
+      >
+        {LABELS[index]}
+      </span>
+      <div className="flex-1">
+        <span className="text-sm font-medium leading-snug">{text}</span>
+        {revealed && author && (
+          <div className="mt-1 text-xs font-black uppercase tracking-widest" style={{ opacity: 0.7 }}>
+            {isReal ? '✓ Real answer' : `Written by ${author}`}
+          </div>
+        )}
+        {votes.length > 0 && (
+          <div className="mt-1 flex gap-1 flex-wrap">
+            {votes.map((v) => (
+              <span
+                key={v}
+                className="text-xs font-bold px-1"
+                style={{ background: 'var(--fib-border)', color: 'var(--fib-muted)' }}
+              >
+                {v}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
-      {revealed && author && (
-        <div className="mt-2 text-xs text-gray-400 pl-10">{isReal ? '✅ Real answer' : `🃏 Written by ${author}`}</div>
-      )}
-      {votes.length > 0 && (
-        <div className="mt-1 pl-10 flex gap-1 flex-wrap">
-          {votes.map((v) => (
-            <span key={v} className="text-xs bg-gray-700 rounded px-1">{v}</span>
-          ))}
-        </div>
-      )}
     </motion.button>
   )
 }
